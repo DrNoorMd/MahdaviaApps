@@ -1,0 +1,1261 @@
+@font-face {
+  font-family: 'AmiriLocal';
+  src: url('assets/Amiri-Regular.woff2') format('woff2'),
+       url('assets/Amiri-Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'KufiLocal';
+  src: url('assets/DroidKufi-Regular.woff2') format('woff2'),
+       url('assets/DroidKufi-Bold.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+:root {
+  --ion-color-primary: #0d4635;
+  --ion-color-primary-dark: #083024;
+  --ion-color-sage: #7CA372;
+  --gold: #c29225;
+  --gold-bright: #d4a438;
+  --gold-soft: #f7ecd1;
+  --bg-page: #f7f6f0;
+  --bg-surface: #ffffff;
+  --bg-matn: #f1f6f3;
+  --bg-tanbih: #fff8e6;
+  --ink: #1b241f;
+  --ink-muted: #5a6860;
+  --border: #e3decb;
+  --shadow-card: 0 6px 22px rgba(13, 70, 53, 0.09);
+  --reader-font-size: 20px;
+  --font-arabic: 'AmiriLocal', 'Amiri', 'Traditional Arabic', serif;
+  --font-ui: 'KufiLocal', 'Vazirmatn', 'Noto Sans Devanagari', 'Noto Sans Tamil', system-ui, sans-serif;
+  --font-urdu: 'Noto Nastaliq Urdu', 'AmiriLocal', 'Amiri', serif;
+}
+
+[data-theme="dark"] {
+  --bg-page: #0f1512;
+  --bg-surface: #17201c;
+  --bg-matn: #1b2922;
+  --bg-tanbih: #272012;
+  --ink: #e8efeb;
+  --ink-muted: #9eb0a6;
+  --border: #2a3831;
+  --shadow-card: 0 6px 22px rgba(0, 0, 0, 0.45);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-page);
+  background-image: url('assets/pattern_text.svg');
+  background-size: 360px auto;
+  color: var(--ink);
+  font-family: var(--font-ui);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+body.lang-ur {
+  font-family: var(--font-urdu);
+}
+
+body.lang-ar, body.lang-fa {
+  font-family: var(--font-arabic);
+}
+
+.hidden { display: none !important; }
+
+/* Top App Bar (Matches الموسوعة العقدية Header) */
+.app-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  height: 56px;
+  background: var(--ion-color-primary);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+}
+
+.topbar-start, .topbar-end {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.topbar-icon-btn {
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 6px;
+}
+
+.topbar-icon-btn:active {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.topbar-icon-btn img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
+.topbar-center {
+  flex: 1;
+  text-align: center;
+  overflow: hidden;
+  padding: 0 6px;
+}
+
+.topbar-title {
+  font-family: var(--font-arabic);
+  font-size: 1.2rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+}
+
+.lang-select-top {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  border: 1px solid rgba(247, 217, 139, 0.45);
+  border-radius: 16px;
+  padding: 3px 8px;
+  font-size: 0.78rem;
+  font-family: var(--font-ui);
+  outline: none;
+  cursor: pointer;
+}
+
+.lang-select-top option {
+  background: #0d4635;
+  color: #ffffff;
+}
+
+/* Side Navigation Drawer */
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.48);
+  z-index: 90;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease;
+}
+
+.drawer-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.side-drawer {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  right: -310px;
+  width: 295px;
+  max-width: 85vw;
+  background: var(--bg-surface);
+  z-index: 100;
+  box-shadow: -4px 0 24px rgba(0, 0, 0, 0.28);
+  transition: right 0.25s ease, left 0.25s ease;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+[dir="ltr"] .side-drawer {
+  right: auto;
+  left: -310px;
+  box-shadow: 4px 0 24px rgba(0, 0, 0, 0.28);
+}
+
+.side-drawer.open {
+  right: 0;
+}
+
+[dir="ltr"] .side-drawer.open {
+  left: 0;
+  right: auto;
+}
+
+.drawer-header {
+  background: linear-gradient(135deg, #0d4635, #083024);
+  padding: 16px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 3px solid var(--gold);
+}
+
+.drawer-logo {
+  height: 54px;
+  max-width: 215px;
+  object-fit: contain;
+}
+
+.icon-btn {
+  background: rgba(255, 255, 255, 0.15);
+  border: none;
+  color: #fff;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.drawer-lang-box {
+  padding: 12px 14px;
+  background: var(--bg-matn);
+  border-bottom: 1px solid var(--border);
+}
+
+.drawer-sec-label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ion-color-primary);
+  margin-bottom: 8px;
+}
+
+.lang-pills-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.lang-pill {
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+  color: var(--ink);
+  border-radius: 14px;
+  padding: 3px 10px;
+  font-size: 0.78rem;
+  cursor: pointer;
+  font-family: var(--font-ui);
+}
+
+.lang-pill.active {
+  background: var(--ion-color-primary);
+  color: #fff;
+  border-color: var(--gold);
+  font-weight: 700;
+}
+
+.drawer-nav {
+  display: flex;
+  flex-direction: column;
+  padding: 6px 0;
+}
+
+.drawer-item {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.98rem;
+  cursor: pointer;
+}
+
+.drawer-item:hover, .drawer-item.active {
+  background: var(--bg-matn);
+  color: var(--ion-color-primary);
+  font-weight: 700;
+}
+
+.di-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.di-right img {
+  width: 22px;
+  height: 22px;
+}
+
+.di-emoji {
+  font-size: 1.15rem;
+  width: 22px;
+  text-align: center;
+}
+
+.di-arrow {
+  width: 14px;
+  height: 14px;
+  opacity: 0.6;
+}
+
+[dir="ltr"] .di-arrow {
+  transform: rotate(180deg);
+}
+
+.mini-badge {
+  background: var(--gold);
+  color: #1b241f;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 10px;
+}
+
+.drawer-footer {
+  padding: 14px;
+  margin-top: auto;
+  background: var(--bg-page);
+  border-top: 1px solid var(--border);
+}
+
+.planned-modules-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  margin-bottom: 8px;
+}
+
+.planned-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.planned-chips span {
+  font-size: 0.74rem;
+  background: var(--bg-surface);
+  border: 1px dashed var(--border);
+  color: var(--ink-muted);
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+/* Page Views */
+.page-view {
+  display: none;
+  padding-bottom: 84px;
+}
+
+.page-view.active {
+  display: block;
+}
+
+/* HOME VIEW: Curved Emerald Banner + Pill Search (Exact الموسوعة العقدية Style) */
+.hp-top {
+  background: linear-gradient(165deg, #0d4635 0%, #145c46 100%);
+  padding: 14px 18px 46px 18px;
+  text-align: center;
+  position: relative;
+  color: #fff;
+}
+
+.hp-logo-wrap {
+  max-width: 420px;
+  margin: 0 auto 12px auto;
+}
+
+.hp-logo {
+  width: 82%;
+  max-width: 310px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+.hp-sub-badge {
+  display: inline-block;
+  margin-top: 4px;
+  background: rgba(194, 146, 37, 0.24);
+  border: 1px solid rgba(247, 217, 139, 0.5);
+  color: #f9dfa0;
+  padding: 2px 12px;
+  border-radius: 20px;
+  font-size: 0.82rem;
+}
+
+.hp-search-form {
+  max-width: 560px;
+  margin: 10px auto 0 auto;
+  position: relative;
+  z-index: 5;
+}
+
+.hp-search-pill {
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  border-radius: 30px;
+  padding: 4px 12px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+  border: 1px solid #ddd;
+}
+
+.hp-search-pill input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 0.98rem;
+  color: #222;
+  padding: 8px 10px;
+  font-family: inherit;
+}
+
+.pill-icon-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px 6px;
+  display: flex;
+  align-items: center;
+}
+
+.pill-icon-btn img {
+  width: 20px;
+  height: 20px;
+}
+
+.pill-adv-btn {
+  background: var(--gold-soft);
+  color: #6b4e08;
+  border: 1px solid var(--gold);
+  border-radius: 16px;
+  padding: 3px 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.hp-top-curve {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 26px;
+  background: var(--bg-page);
+  border-top-right-radius: 34px;
+  border-top-left-radius: 34px;
+}
+
+.hp-body {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 4px 16px 24px 16px;
+}
+
+.hp-stats-strip {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 8px 14px;
+  margin-bottom: 16px;
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+  box-shadow: var(--shadow-card);
+}
+
+.hp-stats-strip strong {
+  color: var(--ion-color-primary);
+  font-size: 1.05rem;
+}
+
+/* 6-Card Grid (Exact الموسوعة العقدية Home Menu Cards) */
+.hp-tiles-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+@media (min-width: 680px) {
+  .hp-tiles-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.hp-tile {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-bottom: 3px solid var(--gold);
+  border-radius: 14px;
+  padding: 18px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+  font-family: inherit;
+}
+
+.hp-tile:active {
+  transform: scale(0.97);
+}
+
+.tile-hex {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #f7ecd1, #efe0b4);
+  border: 1px solid var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+
+.tile-hex img {
+  width: 32px;
+  height: 32px;
+}
+
+.tile-emoji {
+  font-size: 1.65rem;
+}
+
+.tile-title {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--ion-color-primary);
+  margin-bottom: 2px;
+}
+
+.tile-sub {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+/* Home Parts Preview */
+.section-heading-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.section-heading-row h3 {
+  margin: 0;
+  font-size: 1.08rem;
+  color: var(--ion-color-primary);
+}
+
+.text-link-btn {
+  background: none;
+  border: none;
+  color: var(--gold);
+  font-weight: 700;
+  font-size: 0.88rem;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.hp-parts-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hp-part-row {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-right: 4px solid var(--ion-color-primary);
+  border-radius: 10px;
+  padding: 11px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  font-family: inherit;
+  text-align: right;
+  color: var(--ink);
+}
+
+[dir="ltr"] .hp-part-row {
+  border-right: 1px solid var(--border);
+  border-left: 4px solid var(--ion-color-primary);
+  text-align: left;
+}
+
+.hp-part-row-title {
+  font-weight: 700;
+  font-size: 0.96rem;
+}
+
+.hp-part-row-count {
+  background: var(--gold-soft);
+  color: #5c4306;
+  font-size: 0.76rem;
+  padding: 2px 9px;
+  border-radius: 12px;
+  white-space: nowrap;
+}
+
+/* Sub-page Top Curve */
+.page-top-curve {
+  height: 18px;
+  background: var(--ion-color-primary);
+  position: relative;
+  margin-bottom: 10px;
+}
+
+.page-top-curve::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 18px;
+  background: var(--bg-page);
+  border-top-right-radius: 24px;
+  border-top-left-radius: 24px;
+}
+
+/* TREE VIEW (Exact الموسوعة العقدية Tree Page) */
+.tree-controls-box {
+  max-width: 440px;
+  margin: 4px auto 12px auto;
+  background: var(--bg-surface);
+  border-radius: 22px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+}
+
+.tree-ctrl-btn {
+  background: transparent;
+  border: none;
+  color: var(--ion-color-primary);
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  padding: 6px 10px;
+}
+
+.tree-ctrl-btn img {
+  width: 20px;
+  height: 20px;
+}
+
+.ctrl-sep {
+  width: 1px;
+  height: 22px;
+  background: var(--border);
+}
+
+.badge-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 12px 12px 12px;
+}
+
+.filter-chip {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  color: var(--ink);
+  border-radius: 16px;
+  padding: 3px 12px;
+  font-size: 0.82rem;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.filter-chip.active {
+  outline: 2px solid var(--ion-color-primary);
+  font-weight: 700;
+}
+
+.tree-list-container {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 12px;
+}
+
+.tree-node {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin-bottom: 8px;
+  overflow: hidden;
+}
+
+.tree-folder-btn {
+  width: 100%;
+  background: var(--bg-surface);
+  border: none;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--ion-color-primary);
+  font-family: var(--font-arabic);
+  font-size: 1.08rem;
+  font-weight: 700;
+  text-align: right;
+  cursor: pointer;
+}
+
+[dir="ltr"] .tree-folder-btn {
+  text-align: left;
+}
+
+.folder-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.folder-ico {
+  width: 22px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.tree-children {
+  display: none;
+  border-top: 1px solid var(--border);
+  background: var(--bg-page);
+}
+
+.tree-node.open .tree-children {
+  display: block;
+}
+
+.tree-leaf-btn {
+  width: 100%;
+  background: var(--bg-surface);
+  border: none;
+  border-bottom: 1px solid var(--border);
+  padding: 11px 22px 11px 14px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.98rem;
+  line-height: 1.75;
+  text-align: right;
+  cursor: pointer;
+}
+
+[dir="ltr"] .tree-leaf-btn {
+  padding: 11px 14px 11px 22px;
+  text-align: left;
+}
+
+.tree-leaf-btn:hover {
+  background: var(--bg-matn);
+  color: var(--ion-color-primary);
+}
+
+/* Status Badges */
+.status-badge {
+  display: inline-block;
+  padding: 1px 7px;
+  border-radius: 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.badge-ابقا { background: #e3f3eb; color: #0f5132; }
+.badge-تقیید { background: #fff3cd; color: #664d03; }
+.badge-حذف { background: #f8d7da; color: #842029; }
+.badge-اضافہ { background: #cfe2ff; color: #084298; }
+
+/* READER VIEW (Exact الموسوعة العقدية Reader Styling) */
+.reader-mode-bar {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 12px 10px 12px;
+}
+
+.mode-pill {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  color: var(--ink);
+  border-radius: 18px;
+  padding: 4px 14px;
+  font-size: 0.85rem;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.mode-pill.active {
+  background: var(--ion-color-primary);
+  color: #fff;
+  border-color: var(--ion-color-primary);
+  font-weight: 700;
+}
+
+.reader-content-area {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 0 14px 30px 14px;
+}
+
+.article-body-wrap {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px 20px;
+  box-shadow: var(--shadow-card);
+  font-size: var(--reader-font-size);
+  line-height: 2.05;
+  text-align: justify;
+}
+
+.lang-notice-banner {
+  background: var(--bg-tanbih);
+  border: 1px solid var(--gold);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: var(--ink);
+  margin-bottom: 12px;
+}
+
+.article-part-crumb {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  margin-bottom: 4px;
+}
+
+.article-main-heading {
+  color: var(--ion-color-primary);
+  text-align: center;
+  font-family: var(--font-arabic);
+  font-size: 1.32em;
+  line-height: 1.75;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 10px;
+  margin: 0 0 14px 0;
+}
+
+/* Ornate Quran Brackets from الموسوعة العقدية.apk */
+.quran-ayah {
+  color: #004C00;
+  font-family: var(--font-arabic);
+  font-size: 1.12em;
+}
+
+[data-theme="dark"] .quran-ayah {
+  color: #86e2f0;
+}
+
+.quran-ayah::before {
+  content: url('assets/r-bracket.png');
+  margin-left: 4px;
+  position: relative;
+  top: 7px;
+}
+
+.quran-ayah::after {
+  content: url('assets/l-bracket.png');
+  margin-right: 4px;
+  position: relative;
+  top: 7px;
+}
+
+[data-theme="dark"] .quran-ayah::before,
+[data-theme="dark"] .quran-ayah::after {
+  filter: invert(100%);
+}
+
+.matn-box {
+  background: var(--bg-matn);
+  border: 1px solid var(--border);
+  border-right: 5px solid var(--ion-color-primary);
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin: 12px 0;
+  font-family: var(--font-arabic);
+  font-size: 1.15em;
+  line-height: 1.95;
+}
+
+.matn-label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--ion-color-primary);
+  margin-bottom: 4px;
+}
+
+.arabic-quote {
+  font-family: var(--font-arabic);
+  color: #0d4635;
+}
+
+[data-theme="dark"] .arabic-quote {
+  color: #7cdbb8;
+}
+
+.section-block {
+  margin: 16px 0;
+}
+
+.section-block > h3 {
+  color: #800000;
+  font-size: 1.12em;
+  margin: 0 0 6px 0;
+  border-bottom: 1px dashed var(--border);
+  padding-bottom: 4px;
+}
+
+[data-theme="dark"] .section-block > h3 {
+  color: #f8bacb;
+}
+
+.sec-tanbih {
+  background: var(--bg-tanbih);
+  border: 1px solid var(--gold);
+  border-right: 5px solid var(--gold);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
+.takhrij-badge {
+  display: inline-block;
+  font-size: 0.78em;
+  background: var(--gold-soft);
+  color: #4a3604;
+  border: 1px solid var(--gold);
+  padding: 0 6px;
+  border-radius: 5px;
+}
+
+.verify-badge {
+  font-family: monospace;
+  font-size: 0.72em;
+  background: #fff3cd;
+  color: #664d03;
+  padding: 0 4px;
+  border-radius: 4px;
+}
+
+/* Floating Gold Next/Prev Circular Buttons (Exact الموسوعة العقدية .next-prev) */
+.next-prev {
+  position: fixed;
+  bottom: 72px;
+  z-index: 55;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: none;
+  background-color: #a6842d;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.next-prev:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.next-prev img {
+  width: 18px;
+  height: 18px;
+}
+
+.prev-btn {
+  right: 14px;
+}
+
+.next-btn {
+  left: 14px;
+}
+
+/* Fixed Bottom 7-Tool Bar (Exact الموسوعة العقدية .footer-ul) */
+.reader-bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  background: var(--bg-surface);
+  border-bottom: 3px solid #a38120;
+  box-shadow: 0 -3px 10px rgba(0, 0, 0, 0.14);
+}
+
+.reader-bottom-bar ul {
+  display: table;
+  table-layout: fixed;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reader-bottom-bar li {
+  display: table-cell;
+  text-align: center;
+  vertical-align: middle;
+  padding: 5px 2px 4px 2px;
+  border-left: 1px solid var(--border);
+  cursor: pointer;
+  user-select: none;
+}
+
+.reader-bottom-bar li:active {
+  background: var(--bg-matn);
+}
+
+.tb-ico {
+  display: block;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ion-color-primary);
+  line-height: 1.25;
+}
+
+.reader-bottom-bar h6 {
+  margin: 2px 0 0 0;
+  font-size: 0.68rem;
+  color: #497845;
+  font-weight: 600;
+}
+
+[data-theme="dark"] .reader-bottom-bar h6,
+[data-theme="dark"] .tb-ico {
+  color: #8de0b5;
+}
+
+/* Search & Cards */
+.search-panel-card, .section-card {
+  max-width: 860px;
+  margin: 0 auto 14px auto;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: var(--shadow-card);
+}
+
+.search-input-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.search-input-row input {
+  flex: 1;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 9px 12px;
+  font-size: 1rem;
+  background: var(--bg-page);
+  color: var(--ink);
+  font-family: inherit;
+}
+
+.gold-search-btn {
+  background: #a6842d;
+  border: none;
+  border-radius: 10px;
+  width: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.gold-search-btn img {
+  width: 22px;
+  height: 22px;
+  filter: brightness(0) invert(1);
+}
+
+.search-options-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  font-size: 0.88rem;
+}
+
+.search-select, .exclude-input {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 10px;
+  background: var(--bg-page);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.86rem;
+}
+
+.exclude-input {
+  flex: 1;
+  min-width: 180px;
+}
+
+.results-meta-bar {
+  max-width: 860px;
+  margin: 0 auto 8px auto;
+  padding: 0 14px;
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+}
+
+.results-list {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 12px;
+}
+
+.result-item {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  box-shadow: var(--shadow-card);
+}
+
+.result-item h4 {
+  margin: 4px 0;
+  color: var(--ion-color-primary);
+  font-size: 1.02rem;
+}
+
+.result-item p {
+  margin: 4px 0 0 0;
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+  line-height: 1.65;
+}
+
+.result-item mark {
+  background: #fde68a;
+  color: #1b241f;
+  padding: 0 3px;
+  border-radius: 3px;
+}
+
+/* Tables */
+.table-scroll {
+  overflow-x: auto;
+  margin-top: 10px;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  line-height: 1.65;
+}
+
+.data-table th, .data-table td {
+  border: 1px solid var(--border);
+  padding: 8px 10px;
+  vertical-align: top;
+}
+
+.data-table th {
+  background: var(--bg-matn);
+  color: var(--ion-color-primary);
+  font-weight: 700;
+}
+
+.jump-link {
+  color: var(--ion-color-primary);
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.about-card {
+  text-align: center;
+  padding: 24px 18px;
+}
+
+.about-emblem {
+  font-size: 2.8rem;
+  color: var(--gold);
+  line-height: 1.1;
+}
+
+.about-subtitle {
+  color: var(--ion-color-primary);
+  font-weight: 700;
+}
+
+.about-langs-box {
+  margin-top: 16px;
+  padding: 12px;
+  background: var(--bg-matn);
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 78px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #0d4635;
+  color: #ffffff;
+  border: 1px solid var(--gold);
+  padding: 8px 18px;
+  border-radius: 22px;
+  font-size: 0.88rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  z-index: 120;
+  white-space: nowrap;
+}
+
+.toast.show {
+  opacity: 1;
+}

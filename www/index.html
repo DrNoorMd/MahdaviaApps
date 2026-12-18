@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="viewport-fit=cover, width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#0d4635" />
+  <title>دار المعارف المهدوية — الموسوعة العقدية</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Vazirmatn:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="lang-ur" data-theme="light">
+  <!-- Side Navigation Drawer (Al-Mawsooah Al-Aqeediyah Style) -->
+  <div id="drawerBackdrop" class="drawer-backdrop"></div>
+  <aside id="sideDrawer" class="side-drawer" aria-label="القائمة الجانبية">
+    <div class="drawer-header">
+      <img src="assets/logo_mahdavia.svg" alt="دار المعارف المهدوية" class="drawer-logo" />
+      <button id="closeDrawerBtn" class="icon-btn" aria-label="إغلاق">✕</button>
+    </div>
+
+    <!-- 7-Language Selector inside Drawer -->
+    <div class="drawer-lang-box">
+      <label class="drawer-sec-label" data-i18n="select_language">اختر اللغة / Language</label>
+      <div class="lang-pills-grid" id="drawerLangPills">
+        <button class="lang-pill" data-lang="ar">العربية</button>
+        <button class="lang-pill" data-lang="fa">فارسی</button>
+        <button class="lang-pill active" data-lang="ur">اردو</button>
+        <button class="lang-pill" data-lang="en">English</button>
+        <button class="lang-pill" data-lang="ro">Roman</button>
+        <button class="lang-pill" data-lang="hi">हिन्दी</button>
+        <button class="lang-pill" data-lang="ta">தமிழ்</button>
+      </div>
+    </div>
+
+    <nav class="drawer-nav">
+      <button class="drawer-item active" data-view="homeView">
+        <span class="di-right"><img src="assets/icon_home.svg" alt="" /><span data-i18n="nav_home">الرئيسة</span></span>
+        <img src="assets/chevron_left.svg" class="di-arrow" alt="" />
+      </button>
+      <button class="drawer-item" data-view="treeView">
+        <span class="di-right"><img src="assets/icon_encyclopedia.svg" alt="" /><span data-i18n="nav_browse">تصفح الموسوعة</span></span>
+        <img src="assets/chevron_left.svg" class="di-arrow" alt="" />
+      </button>
+      <button class="drawer-item" data-view="searchView">
+        <span class="di-right"><img src="assets/icon_adv_search.svg" alt="" /><span data-i18n="nav_search">البحث المتقدم</span></span>
+        <img src="assets/chevron_left.svg" class="di-arrow" alt="" />
+      </button>
+      <button class="drawer-item" data-view="changesView">
+        <span class="di-right"><span class="di-emoji">⚖️</span><span data-i18n="nav_changes">العقائد المخالفة</span></span>
+        <img src="assets/chevron_left.svg" class="di-arrow" alt="" />
+      </button>
+      <button class="drawer-item" data-view="sourcesView">
+        <span class="di-right"><span class="di-emoji">📚</span><span data-i18n="nav_sources">المآخذ والمصادر</span></span>
+        <img src="assets/chevron_left.svg" class="di-arrow" alt="" />
+      </button>
+      <button class="drawer-item" data-view="favView">
+        <span class="di-right"><img src="assets/icon_fav.svg" alt="" /><span data-i18n="nav_fav">المفضلة</span> <span id="drawerBmBadge" class="mini-badge">0</span></span>
+        <img src="assets/chevron_left.svg" class="di-arrow" alt="" />
+      </button>
+      <button class="drawer-item" data-view="aboutView">
+        <span class="di-right"><img src="assets/icon_about.svg" alt="" /><span data-i18n="nav_about">عن التطبيق</span></span>
+        <img src="assets/chevron_left.svg" class="di-arrow" alt="" />
+      </button>
+    </nav>
+
+    <div class="drawer-footer">
+      <div class="planned-modules-title" data-i18n="planned_sections">أقسام الموسوعة القادمة</div>
+      <div class="planned-chips">
+        <span>موسوعة التفسير</span>
+        <span>موسوعة النقليات</span>
+        <span>الموسوعة الفقهية</span>
+        <span>موسوعة التراجم</span>
+        <span>الموسوعة المصطلحية</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main App Shell -->
+  <div class="app-shell">
+    <!-- Top App Bar (Matches الموسوعة العقدية Toolbar) -->
+    <header class="app-topbar">
+      <div class="topbar-start">
+        <button id="backBtn" class="topbar-icon-btn hidden" aria-label="رجوع" title="رجوع">
+          <img src="assets/icon_back.svg" alt="رجوع" />
+        </button>
+        <button id="shareAppBtn" class="topbar-icon-btn" aria-label="مشاركة" title="مشاركة">
+          <img src="assets/icon_share.svg" alt="مشاركة" />
+        </button>
+        <button id="bookmarkTopBtn" class="topbar-icon-btn hidden" aria-label="المفضلة" title="حفظ في المفضلة">
+          <img id="bookmarkTopIcon" src="assets/icon_bookmark_o.svg" alt="المفضلة" />
+        </button>
+      </div>
+
+      <div class="topbar-center" id="topbarTitleWrap">
+        <span id="topbarTitle" class="topbar-title">دار المعارف المهدوية</span>
+      </div>
+
+      <div class="topbar-end">
+        <select id="langSelectTop" class="lang-select-top" aria-label="Language">
+          <option value="ar">العربية</option>
+          <option value="fa">فارسی</option>
+          <option value="ur" selected>اردو</option>
+          <option value="en">English</option>
+          <option value="ro">Roman</option>
+          <option value="hi">हिन्दी</option>
+          <option value="ta">தமிழ்</option>
+        </select>
+        <button id="openDrawerBtn" class="topbar-icon-btn" aria-label="القائمة" title="القائمة">
+          <img src="assets/icon_menu.svg" alt="القائمة" />
+        </button>
+      </div>
+    </header>
+
+    <!-- VIEW 1: HOME SCREEN (Exact الموسوعة العقدية Curved Emerald Header + Pill Search + Hexagon/Card Tiles) -->
+    <section id="homeView" class="page-view active">
+      <div class="hp-top">
+        <div class="hp-logo-wrap">
+          <img src="assets/logo_mahdavia.svg" alt="دار المعارف المهدوية" class="hp-logo" />
+          <div class="hp-sub-badge" data-i18n="aqeedah_edition">الموسوعة العقدية • شرح العقائد المهدوية</div>
+        </div>
+
+        <form id="homeSearchForm" class="hp-search-form">
+          <div class="hp-search-pill">
+            <button type="submit" class="pill-icon-btn" aria-label="بحث">
+              <img src="assets/search.svg" alt="بحث" />
+            </button>
+            <input type="search" id="homeSearchInput" data-i18n-placeholder="search_placeholder" placeholder="ابحث في الموسوعة العقدية..." autocomplete="off" />
+            <button type="button" id="homeAdvSearchBtn" class="pill-adv-btn" title="البحث المتقدم" data-i18n="adv_short">متقدم</button>
+          </div>
+        </form>
+        <div class="hp-top-curve"></div>
+      </div>
+
+      <div class="hp-body">
+        <!-- Quick Stats Strip -->
+        <div class="hp-stats-strip">
+          <span class="hp-stat"><strong id="statParts">12</strong> <span data-i18n="stat_parts">أقسام</span></span>
+          <span class="hp-stat-dot">•</span>
+          <span class="hp-stat"><strong id="statArticles">79</strong> <span data-i18n="stat_articles">مباحث ومواد</span></span>
+          <span class="hp-stat-dot">•</span>
+          <span class="hp-stat"><strong id="statChanges">87</strong> <span data-i18n="stat_changes">فروق عقدية</span></span>
+        </div>
+
+        <!-- 6-Card Grid mirroring الموسوعة العقدية Home Tiles -->
+        <div class="hp-tiles-grid">
+          <button class="hp-tile" data-action="browse">
+            <div class="tile-hex"><img src="assets/icon_encyclopedia.svg" alt="" /></div>
+            <span class="tile-title" data-i18n="tile_browse">تصفح الموسوعة</span>
+            <span class="tile-sub" data-i18n="tile_browse_sub">الفهرس الشجري الكامل</span>
+          </button>
+
+          <button class="hp-tile" data-action="search">
+            <div class="tile-hex"><img src="assets/icon_adv_search.svg" alt="" /></div>
+            <span class="tile-title" data-i18n="tile_search">البحث المتقدم</span>
+            <span class="tile-sub" data-i18n="tile_search_sub">بحث في العناوين والمتون</span>
+          </button>
+
+          <button class="hp-tile" data-action="start_dafa1">
+            <div class="tile-hex"><span class="tile-emoji">📜</span></div>
+            <span class="tile-title" data-i18n="tile_dafa1">المادة الأولى</span>
+            <span class="tile-sub" data-i18n="tile_dafa1_sub">ابدأ من حقائق الأشياء</span>
+          </button>
+
+          <button class="hp-tile" data-action="changes">
+            <div class="tile-hex"><span class="tile-emoji">⚖️</span></div>
+            <span class="tile-title" data-i18n="tile_changes">العقائد المخالفة</span>
+            <span class="tile-sub" data-i18n="tile_changes_sub">مقارنة مع متن النسفية</span>
+          </button>
+
+          <button class="hp-tile" data-action="sources">
+            <div class="tile-hex"><span class="tile-emoji">📚</span></div>
+            <span class="tile-title" data-i18n="tile_sources">المآخذ والمصادر</span>
+            <span class="tile-sub" data-i18n="tile_sources_sub">مراجع الكتب المهدوية</span>
+          </button>
+
+          <button class="hp-tile" data-action="fav">
+            <div class="tile-hex"><img src="assets/icon_fav.svg" alt="" /></div>
+            <span class="tile-title" data-i18n="tile_fav">المفضلة</span>
+            <span class="tile-sub"><span id="homeFavCount">0</span> <span data-i18n="tile_fav_sub">مواد محفوظة</span></span>
+          </button>
+        </div>
+
+        <!-- Direct Quick Access to Parts -->
+        <div class="hp-parts-preview">
+          <div class="section-heading-row">
+            <h3 data-i18n="parts_heading">أقسام الموسوعة العقدية</h3>
+            <button class="text-link-btn" data-action="browse" data-i18n="view_all">عرض الكل ←</button>
+          </div>
+          <div id="homePartsList" class="hp-parts-cards"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: TREE BROWSER (Exact الموسوعة العقدية Tree Page with فتح الجميع / إغلاق الجميع) -->
+    <section id="treeView" class="page-view">
+      <div class="page-top-curve"></div>
+      <div class="tree-controls-box">
+        <button id="closeAllTreeBtn" class="tree-ctrl-btn">
+          <img src="assets/closeFolder.svg" alt="" />
+          <span data-i18n="close_all">إغلاق الجميع</span>
+        </button>
+        <div class="ctrl-sep"></div>
+        <button id="openAllTreeBtn" class="tree-ctrl-btn">
+          <img src="assets/openFolder.svg" alt="" />
+          <span data-i18n="open_all">فتح الجميع</span>
+        </button>
+      </div>
+
+      <!-- Status Filter Chips (ابقا / تقیید / حذف / اضافہ) -->
+      <div class="badge-filter-bar" id="treeBadgeFilters">
+        <button class="filter-chip active" data-badge="all" data-i18n="filter_all">الكل</button>
+        <button class="filter-chip badge-ابقا" data-badge="ابقا">ابقا</button>
+        <button class="filter-chip badge-تقیید" data-badge="تقیید">تقیید</button>
+        <button class="filter-chip badge-حذف" data-badge="حذف">حذف</button>
+        <button class="filter-chip badge-izafa badge-اضافہ" data-badge="اضافہ">اضافہ</button>
+      </div>
+
+      <div id="treeContainer" class="tree-list-container"></div>
+    </section>
+
+    <!-- VIEW 3: ARTICLE READER VIEW (Exact الموسوعة العقدية Reader + Floating Next/Prev + 7-Action Bottom Bar) -->
+    <section id="readerView" class="page-view">
+      <div class="page-top-curve"></div>
+
+      <!-- Reading Mode Bar (مفصل / مختصر / متن مع ترجمہ) -->
+      <div class="reader-mode-bar">
+        <button class="mode-pill active" data-mode="mufassal" data-i18n="mode_mufassal">مفصل (کامل شرح)</button>
+        <button class="mode-pill" data-mode="mukhtasar" data-i18n="mode_mukhtasar">مختصر</button>
+        <button class="mode-pill" data-mode="matn" data-i18n="mode_matn">المتن والترجمة</button>
+      </div>
+
+      <div id="readerScrollArea" class="reader-content-area">
+        <div id="articleBodyWrap" class="article-body-wrap"></div>
+      </div>
+
+      <!-- Floating Circular Gold Next/Prev Buttons (Exact الموسوعة العقدية .next-prev) -->
+      <button id="prevArticleBtn" class="next-prev prev-btn" aria-label="السابق" title="المادة السابقة">
+        <img src="assets/right_arrow.svg" alt="السابق" />
+      </button>
+      <button id="nextArticleBtn" class="next-prev next-btn" aria-label="التالي" title="المادة التالية">
+        <img src="assets/left_arrow.svg" alt="التالي" />
+      </button>
+
+      <!-- Fixed Bottom 7-Tool Reader Bar (Exact الموسوعة العقدية .footer-ul) -->
+      <div class="reader-bottom-bar">
+        <ul>
+          <li id="toolFontPlus" title="تكبير الخط">
+            <span class="tb-ico">A+</span>
+            <h6 data-i18n="tool_bigger">تكبير</h6>
+          </li>
+          <li id="toolFontReset" title="حجم متوسط">
+            <span class="tb-ico">A</span>
+            <h6 data-i18n="tool_normal">متوسط</h6>
+          </li>
+          <li id="toolFontMinus" title="تصغير الخط">
+            <span class="tb-ico">A-</span>
+            <h6 data-i18n="tool_smaller">تصغير</h6>
+          </li>
+          <li id="toolTashkeel" title="إظهار/إخفاء التشكيل">
+            <span class="tb-ico">چـَ</span>
+            <h6 data-i18n="tool_tashkeel">تشكيل</h6>
+          </li>
+          <li id="toolNight" title="قراءة ليلية">
+            <span class="tb-ico">🌙</span>
+            <h6 data-i18n="tool_night">ليلية</h6>
+          </li>
+          <li id="toolCopy" title="نسخ مع المرجع">
+            <span class="tb-ico">📋</span>
+            <h6 data-i18n="tool_copy">نسخ</h6>
+          </li>
+          <li id="toolShare" title="مشاركة">
+            <span class="tb-ico">📤</span>
+            <h6 data-i18n="tool_share">مشاركة</h6>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- VIEW 4: ADVANCED SEARCH VIEW (Exact الموسوعة العقدية Search Screen) -->
+    <section id="searchView" class="page-view">
+      <div class="page-top-curve"></div>
+      <div class="search-panel-card">
+        <div class="search-input-row">
+          <input type="search" id="advSearchInput" data-i18n-placeholder="adv_search_placeholder" placeholder="أدخل كلمات البحث..." autocomplete="off" />
+          <button id="advSearchGoBtn" class="gold-search-btn" aria-label="بحث">
+            <img src="assets/search.svg" alt="بحث" />
+          </button>
+        </div>
+
+        <div class="search-options-row">
+          <span class="opt-label" data-i18n="search_scope">نطاق البحث:</span>
+          <label class="chk-label"><input type="checkbox" id="chkInTitle" checked /> <span data-i18n="in_title">في الفهرس والعناوين</span></label>
+          <label class="chk-label"><input type="checkbox" id="chkInBody" checked /> <span data-i18n="in_body">في المحتوى</span></label>
+        </div>
+
+        <div class="search-options-row">
+          <select id="searchMatchType" class="search-select">
+            <option value="all" data-i18n="match_all">جميع الكلمات (AND)</option>
+            <option value="any" data-i18n="match_any">أي كلمة (OR)</option>
+            <option value="exact" data-i18n="match_exact">جملة مطابقة</option>
+          </select>
+          <input type="text" id="excludeWordsInput" class="exclude-input" data-i18n-placeholder="exclude_placeholder" placeholder="النتائج لا تحتوي هذه الكلمات..." />
+        </div>
+      </div>
+
+      <div class="results-meta-bar">
+        <span id="searchResultsCount">0</span>
+      </div>
+      <div id="searchResultsList" class="results-list"></div>
+    </section>
+
+    <!-- VIEW 5: AL-AQAID AL-MUKHALIFA (Comparison Table with Matn al-Nasafi) -->
+    <section id="changesView" class="page-view">
+      <div class="page-top-curve"></div>
+      <div class="section-card">
+        <h2 class="card-heading" data-i18n="changes_title">العقائد المخالفة — الفروق عن متن النسفية</h2>
+        <p class="card-sub" data-i18n="changes_sub">مواضع الحذف والتقييد والإضافة بناءً على عقيدة المهدوية</p>
+        <div class="badge-filter-bar" id="changesFilterBar">
+          <button class="filter-chip active" data-chg="all" data-i18n="filter_all">الكل</button>
+          <button class="filter-chip badge-حذف" data-chg="حذف">حذف</button>
+          <button class="filter-chip badge-تقیید" data-chg="تقیید">تقیید</button>
+          <button class="filter-chip badge-اضافہ" data-chg="اضافہ">اضافہ</button>
+          <button class="filter-chip badge-ابقا" data-chg="ابقا">ابقا</button>
+        </div>
+        <div id="changesTableContainer" class="table-scroll"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 6: SOURCES & REFERENCES -->
+    <section id="sourcesView" class="page-view">
+      <div class="page-top-curve"></div>
+      <div class="section-card">
+        <h2 class="card-heading" data-i18n="sources_title">المآخذ والمصادر (المكتبة المهدوية)</h2>
+        <div id="sourcesListContainer"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 7: FAVORITES / BOOKMARKS -->
+    <section id="favView" class="page-view">
+      <div class="page-top-curve"></div>
+      <div class="section-card">
+        <h2 class="card-heading" data-i18n="fav_title">المفضلة (المواد المحفوظة)</h2>
+        <div id="favListContainer" class="results-list"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 8: ABOUT APP & MULTILINGUAL ARCHITECTURE -->
+    <section id="aboutView" class="page-view">
+      <div class="page-top-curve"></div>
+      <div class="section-card about-card">
+        <div class="about-emblem">۞</div>
+        <h2>دار المعارف المهدوية</h2>
+        <p class="about-subtitle">الموسوعة العقدية — شرح العقائد المهدوية</p>
+        <p data-i18n="about_desc">تطبيق موسوعي جامع لعلوم العقيدة المهدوية على منهج الموسوعات العلمية الموثقة، يضم المتن العربي مع الشرح المفصل والمختصر، مدعماً بسبع لغات (العربية، الفارسية، الأردية، الإنجليزية، الرومانية، الهندية، والتاميلية) دون الحاجة للاتصال بالإنترنت.</p>
+        <div class="about-langs-box">
+          <strong data-i18n="supported_langs">اللغات المدعومة (7 لغات):</strong>
+          <p>العربية • فارسی • اردو • English • Roman Urdu • हिन्दी • தமிழ்</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="cordova.js"></script>
+  <script src="data.js"></script>
+  <script src="i18n.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

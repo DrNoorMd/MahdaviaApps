@@ -1,0 +1,24 @@
+{
+  "name": "dar-al-maarif-al-mahdavia",
+  "displayName": "دار المعارف المهدوية",
+  "version": "1.0.0",
+  "description": "Dar Al-Maarif Al-Mahdavia - Al-Mawsooah Al-Aqeediyah (7 Languages)",
+  "main": "www/index.html",
+  "scripts": {
+    "prepare-android": "cordova platform add android",
+    "build-debug": "cordova build android --debug",
+    "build-release": "cordova build android --release"
+  },
+  "dependencies": {
+    "cordova-android": "^13.0.0"
+  },
+  "devDependencies": {
+    "cordova": "^12.0.0"
+  },
+  "cordova": {
+    "platforms": [
+      "android"
+    ],
+    "plugins": {}
+  }
+}
