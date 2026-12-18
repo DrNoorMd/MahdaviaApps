@@ -377,7 +377,7 @@
         const start = Math.max(0, idx - 70);
         const end = Math.min(art.search_text.length, idx + rawQuery.length + 130);
         let snippet = art.search_text.slice(start, end);
-        const esc = rawQuery.replace(/[.*+?^${}()|[\]\]/g, "\$&");
+        const esc = rawQuery.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
         snippet = snippet.replace(new RegExp(esc, "gi"), (m) => `<mark>${m}</mark>`);
         hits.push({ part, art, snippet });
       }
